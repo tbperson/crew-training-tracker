@@ -1,0 +1,1 @@
+public enum Role {Crew = 1, Trainer = 2, Manager = 3}
