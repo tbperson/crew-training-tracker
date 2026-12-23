@@ -1,0 +1,22 @@
+Table Stations {
+  Id int [pk]
+  Name varchar [not null, unique]
+}
+
+Table Staff {
+  Id integer [pk]
+  Name varchar [not null]
+  Role varchar [not null]
+}
+
+Table Verifications{
+  Id int [pk]
+  StaffId int [not null, ref : > Staff.Id]
+  StationId int [not null, ref : > Stations.Id]
+  VerifiedById int [not null, ref : > Staff.Id]
+  VerifiedAt date [not null]
+   
+  indexes {
+    (StaffId, StationId) [unique]
+  }
+}
