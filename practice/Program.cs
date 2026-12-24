@@ -37,3 +37,20 @@ foreach (var person in team)
         Console.WriteLine($"Alex can verify {person.Name}");
     }
 }
+
+//check for a user, returns null if sam is not found
+var found = team.FirstOrDefault(person => person.Name == "Sam");
+Console.WriteLine($"Found: {found?.Name}");
+
+
+// example of a user that doesnt exist
+var missing = team.FirstOrDefault(person => person.Name == "Zoe");
+
+if (missing == null)
+{
+    Console.WriteLine("Not found");
+}
+
+//check the amount of trainers
+var trainers = team.Where(person => person.Role == Role.Trainer).ToList();
+Console.WriteLine($"Trainers: {trainers.Count}");
