@@ -17,8 +17,8 @@ public class Staff
         return Role > other.Role;
     }
     /* Check if a user is manager */
-    public bool IsManager(Role role)
+    public bool IsManager()
     {
-    return role == Role.Manager;
+    return Role == Role.Manager;
     }
 }
