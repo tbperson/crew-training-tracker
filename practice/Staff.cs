@@ -16,4 +16,9 @@ public class Staff
     {
         return Role > other.Role;
     }
+    /* Check if a user is manager */
+    public bool IsManager(Role role)
+    {
+    return role == Role.manager;
+    }
 }
