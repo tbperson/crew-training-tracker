@@ -8,9 +8,9 @@ var app = builder.Build();
 
 var team = new List<Staff>
 {
-    new Staff("Maria", Role.Manager),
-    new Staff("Alex", Role.Trainer),
-    new Staff("Sam", Role.Crew)
+    new Staff(1, "Maria", Role.Manager),
+    new Staff(2, "Alex", Role.Trainer),
+    new Staff(3, "Sam", Role.Crew)
 };
 
 var stations = new List<Station>
@@ -20,6 +20,49 @@ var stations = new List<Station>
     new Station(3, "Till")
 };
 
-app.MapGet("/staff", () => team);
-app.MapGet("/stations",()=> stations);
+app.MapGet("/staff/{id}", (int id) =>
+{
+    var staff = team.FirstOrDefault(s => s.Id == id);
+    
+    if (staff == null)
+    {
+        return Results.NotFound("Staff not found");
+    }
+
+    return Results.Ok(staff);
+
+});
+
+app.MapGet("/stations/{id}", (int id) =>
+{
+    var station = stations.FirstOrDefault(s => s.Id == id);
+
+    if (station == null)
+    {
+        return Results.NotFound("Station not found");
+    }
+
+    return Results.Ok(station);
+});
+
+app.MapPost("/stations", (NewStation request) =>
+{
+
+    if (string.IsNullOrWhiteSpace(request.Name))
+    {
+        return Results.BadRequest("Enter a station name");
+    }
+
+    if (stations.Any(s => s.Name == request.Name))
+    {
+        return Results.Conflict("That station already exists");
+    }
+
+    var station = new Station(stations.Count + 1, request.Name);
+    stations.Add(station);
+    return Results.Created($"/stations/{station.Id}", station);
+
+    
+});
+
 app.Run();

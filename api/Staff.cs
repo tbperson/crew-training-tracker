@@ -2,12 +2,14 @@ public enum Role {Crew = 1, Trainer = 2, Manager = 3}
 
 public class Staff
 {
+    public int Id {get; }
     public string Name { get; }
     public Role Role { get; }
 
     /* Constructor method*/
-    public Staff(string name, Role role)
+    public Staff(int id, string name, Role role)
     {
+        Id = id;
         Name = name;
         Role = role;
     }

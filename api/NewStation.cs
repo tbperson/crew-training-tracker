@@ -1,0 +1,1 @@
+public record NewStation(string Name);
