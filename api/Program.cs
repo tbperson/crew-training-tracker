@@ -1,8 +1,14 @@
+using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
+
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+options.UseSqlite("Data Source=crew.db"));
 
 var app = builder.Build();
 
