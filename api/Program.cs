@@ -78,7 +78,20 @@ app.MapGet("/verifications", () =>
     return Results.Ok(verifications);
 
 });
+app.MapGet("/staff/{id}/verifications", (int id) =>
+{
 
+    var staff = team.FirstOrDefault(s =>s.Id == id);
+
+    if(staff == null)
+    {
+        return Results.NotFound("Staff not found");
+    }
+
+    var staffVerifications = verifications.Where(v => v.StaffId == id);
+
+    return Results.Ok(staffVerifications);
+});
 app.MapPost("/stations", (NewStation request) =>
 {
 
