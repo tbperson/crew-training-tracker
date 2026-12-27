@@ -6,12 +6,12 @@ public class Verification
     public int VerifiedById { get;  private set; }
     public DateOnly VerifiedAt { get;  private set; }
 
-    public Verification(int id, int staffid, int stationid, int verifiedbyid, DateOnly verifiedat)
+    public Verification(int id, int staffId, int stationId, int verifiedById, DateOnly verifiedAt)
     {
         Id = id;
-        StaffId = staffid;
-        StationId = stationid;
-        VerifiedById = verifiedbyid;
-        VerifiedAt = verifiedat;
+        StaffId = staffId;
+        StationId = stationId;
+        VerifiedById = verifiedById;
+        VerifiedAt = verifiedAt;
     }
 }
