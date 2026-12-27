@@ -12,7 +12,13 @@ var team = new List<Staff>
     new Staff(2, "Alex", Role.Trainer),
     new Staff(3, "Sam", Role.Crew)
 };
-var verifications = new List<Verification>();
+// id, staffId, stationId, verifiedById, verifiedAt
+var verifications = new List<Verification>
+{
+    new Verification(1, 2, 1, 1, new DateOnly(2026, 12, 1)),
+    new Verification(2, 2, 2, 1, new DateOnly(2026, 12, 8)),
+    new Verification(3, 3, 2, 2, new DateOnly(2026, 12, 15))
+};
 var stations = new List<Station>
 {
     new Station(1, "Fries"),
