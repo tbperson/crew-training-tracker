@@ -66,6 +66,12 @@ app.MapGet("/verifications/{id}", (int id) =>
 
     return Results.Ok(verification);
 });
+app.MapGet("/verifications", () =>
+{
+
+    return Results.Ok(verifications);
+
+});
 
 app.MapPost("/stations", (NewStation request) =>
 {
