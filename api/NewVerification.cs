@@ -1,0 +1,1 @@
+public record NewVerification(int StaffId, int StationId, int VerifiedById);
